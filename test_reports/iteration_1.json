@@ -1,0 +1,39 @@
+{
+  "summary": "Comprehensive backend + frontend testing for Amanah Invest (Sharia-compliant investing app). Backend: 16/16 pytest tests passed covering auth (register/login/me), projects (public list, filter, detail, 404), interests, contract creation + status update, conversation + messages, and Stripe checkout (URL generated, session_id returned, status endpoint persists payment row). Frontend (mobile viewport 390x844 via web preview): welcome → login → marketplace flows verified end-to-end. Login as investor (fatima@demo.com), marketplace shows 3 seeded projects with hero images and filter chips (filter-all, filter-mudarabah, etc.), Mudarabah filter correctly returns 1 project. Project detail loads with hero image, contract terms, and 'Express interest' CTA. Filling amount + message and tapping 'Send interest' creates interest and redirects to /chat/{conversation_id} (e.g. conv_9b7b41ba591a5f11). Logout from Profile returns to /welcome. As entrepreneur (amina@demo.com), Portfolio shows ACTIVE CAPITAL $10,000, 2 contracts (Musharakah · with Fatima Al-Rashid · ACTIVE), 'Your proposals', and 'Interests received'. Tapping interest row navigates to /contract/new?interest_id=... with form prefilled (amount=5000, profit_share=30, period=24, message). No red screens; only one minor RN deprecation warning observed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "passlib/bcrypt", "issue": "passlib emits a non-fatal warning 'AttributeError: module bcrypt has no attribute __about__' at startup. Auth still works correctly because passlib falls back; consider pinning bcrypt<4.1 or upgrading passlib."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "project/[id]", "issues": ["'Express interest' button is a two-stage CTA — first tap expands the offer form (amount + message), second tap submits. Acceptable but could be confusing. Consider renaming first-tap to 'Add details' or showing the form by default for investors."]}
+    ],
+    "react_native_issues": [
+      {"component": "Unknown (3rd-party lib)", "issue": "Console warning 'props.pointerEvents is deprecated. Use style.pointerEvents' fires on every screen. Likely originates from react-native-web or an older RN component. Not blocking but should be tracked — search for any custom usage of pointerEvents prop in app code and migrate to style.pointerEvents."}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_amanah_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional) Silence passlib bcrypt warning by pinning compatible versions in backend/requirements.txt.",
+    "(Optional) Audit codebase for `pointerEvents` prop usage and migrate to `style={{ pointerEvents: ... }}` to remove RN deprecation warning.",
+    "(Optional UX) Consider revealing the investor offer form (amount/message) immediately on project detail for investors instead of requiring two taps on 'Express interest'."
+  ],
+  "critical_code_review_comments": [
+    "server.py is ~640 lines; still manageable but approaching the recommended 700-line split threshold. Consider splitting into routers/ per resource (auth, projects, interests, conversations, contracts, payments) as the surface grows.",
+    "MongoDB `_id` is correctly excluded everywhere via projection `{\"_id\": 0}` — good.",
+    "All env vars (MONGO_URL, DB_NAME, JWT_SECRET, STRIPE_API_KEY) sourced from os.environ — good.",
+    "Frontend uses process.env.EXPO_PUBLIC_BACKEND_URL — good.",
+    "All interactive components have testID attributes — good for testing."
+  ],
+  "updated_files": ["/app/backend/tests/test_amanah_api.py (created)", "/app/test_reports/pytest/pytest_results.xml (generated)"],
+  "success_rate": {"backend": "100% (16/16)", "frontend": "100% (welcome+login+marketplace+filter+project-detail+express-interest+chat-redirect+portfolio+entrepreneur-interests+contract-new+logout all verified)"},
+  "seed_data_creation": "Backend test suite created: 1 new test user (TEST_new_*@example.com via register), 1 interest from fatima on proj_demo_001, 1 active contract cont_* on proj_demo_001 (musharakah, $5000), 1 conversation + message between fatima & amina, 1 Stripe checkout session ($100 disbursement). Frontend test additionally created 1 interest from fatima on proj_demo_002 and 1 conversation. All test data uses TEST_ prefix where applicable. No production data modified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "EXPO_PUBLIC_BACKEND_URL=https://sharia-connect.preview.emergentagent.com. Demo accounts: fatima@demo.com (investor) / amina@demo.com (entrepreneur) / yusuf@demo.com (entrepreneur), all password demo1234. Seeded projects proj_demo_001..003. Key testIDs: welcome-signin-link, welcome-get-started-btn, login-{email,password,submit}-{input,btn}, register-* on /register, filter-{all,mudarabah,musharakah,murabaha,qard_hasan}, project-card-{id}, project-express-interest-btn (two-stage), interest-amount-input, interest-message-input, project-back-btn, project-message-btn, contract-row-{id}, interest-row-{id}, my-project-{id}, new-project-btn, profile-edit-btn, profile-logout-btn. Run backend tests: `pytest /app/backend/tests/test_amanah_api.py -v`. Note: 'Express interest' on project detail requires TWO taps — first reveals the form, second submits.",
+  "rca_of_issue": "No bugs identified. The only minor item is the passlib bcrypt warning at backend startup, which is cosmetic (auth verify+hash both still work). Mitigation: pin `bcrypt<4.1` in requirements.txt or upgrade passlib to >=1.7.5."
+}
