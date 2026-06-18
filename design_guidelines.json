@@ -1,0 +1,186 @@
+{
+  "app_name": "Amanah Invest",
+  "personality": "3 Editorial Mobile LIGHT",
+  "personality_one_liner": "A sophisticated, trust-first interface with editorial composition, large serif typography, and a calm botanical palette to convey ethical Islamic finance principles without looking like a generic banking app.",
+  "color": {
+    "surface": "#FDFBF7",
+    "onSurface": "#1C1B19",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#1C1B19",
+    "surfaceTertiary": "#F2EFE9",
+    "onSurfaceTertiary": "#3E3C38",
+    "surfaceInverse": "#1C1B19",
+    "onSurfaceInverse": "#FDFBF7",
+    "brand": "#183A2B",
+    "brandPrimary": "#204E3A",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#2C694E",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#DCE8E2",
+    "onBrandTertiary": "#183A2B",
+    "success": "#285C43",
+    "onSuccess": "#FFFFFF",
+    "warning": "#B56B24",
+    "onWarning": "#FFFFFF",
+    "error": "#8B3A3A",
+    "onError": "#FFFFFF",
+    "info": "#4A5D54",
+    "onInfo": "#FFFFFF",
+    "border": "#EBE7DF",
+    "borderStrong": "#D6D0C4",
+    "divider": "#EBE7DF"
+  },
+  "typography": {
+    "displayFontFamily": "Cormorant Garamond",
+    "textFontFamily": "DM Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Use magazine-like spacing rhythms with generous vertical breathing room (xl and 2xl). Whitespace is critical to convey trust and premium quality. Avoid cramped list items.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": "false",
+    "do's": [
+      "Use solid surfaceSecondary and surfaceTertiary for elevation.",
+      "Rely on spacing and hairline borders instead of blur for separation."
+    ],
+    "dont's": [
+      "Avoid glassmorphism. It clashes with the classic, paper-like Editorial aesthetic."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Onboarding & Role Selection",
+      "purpose": "Introduce the app's ethical mission and allow users to select Entrepreneur or Investor.",
+      "states": {
+        "loading": "Centered spinner using brandPrimary.",
+        "empty": "Not applicable.",
+        "error": "Not applicable."
+      },
+      "layout": "Editorial layout. Large Cormorant Garamond headlines. Generous whitespace. Two large, cleanly bordered cards for 'Entrepreneur' and 'Investor' with elegant subtle background images and minimal text."
+    },
+    {
+      "name": "Dashboard / Portfolio",
+      "purpose": "Provide a high-level view of active contracts, investments, or raised funds.",
+      "states": {
+        "loading": "Skeleton loaders matching the clean block structure.",
+        "empty": "Elegant architectural shadow image with a clean serif message ('Your portfolio awaits its first ethical investment') and a primary CTA.",
+        "error": "Restrained error text with a 'Retry' text button."
+      },
+      "layout": "Minimalist editorial dashboard. Oversized account balance at the top left using the display font. Secondary metrics arranged in clean blocks below. Prominent but clean recent activity list using hairline dividers instead of cards."
+    },
+    {
+      "name": "Browse Proposals (Marketplace)",
+      "purpose": "Allow investors to discover Sharia-compliant projects (Mudarabah, Musharakah, etc.).",
+      "states": {
+        "loading": "Vertical list of skeleton cards.",
+        "empty": "Abstract botanical leaf image with a message indicating no projects match the current filters.",
+        "error": "Readable error message with a clear CTA to refresh the feed."
+      },
+      "layout": "Single column vertical scrolling list. Each project card features a hero image with a mandatory top-to-bottom gradient scrim. Text overlaid at the bottom 30% of the image. Clean tags indicating the contract type (e.g., Mudarabah) using brandTertiary."
+    },
+    {
+      "name": "Project Detail & Contract Proposal",
+      "purpose": "Deep dive into an investment opportunity, explaining terms, risk, and expected returns.",
+      "states": {
+        "loading": "Skeleton screen matching the image cover and text blocks.",
+        "empty": "Not applicable.",
+        "error": "Error state with a retry button to fetch project details."
+      },
+      "layout": "Cinematic hero cover image at the top with gradient scrim. The body scrolls beneath an elegant sticky header. Use generous vertical spacing between sections (About, Terms, Contract Type). Clear typography. A sticky bottom CTA 'Express Interest' pinned to the bottom of the screen."
+    },
+    {
+      "name": "Messaging & Tracking",
+      "purpose": "In-app messaging and contract tracking (pending, active, payments).",
+      "states": {
+        "loading": "Skeleton rows for messages or contract timeline steps.",
+        "empty": "Clean architectural minimal image. 'No messages yet. Start a conversation.'",
+        "error": "Error banner at the top of the timeline/messages."
+      },
+      "layout": "Clean list format. Contract tracking uses a vertical timeline layout with quiet dividers and muted info tags to show Stripe payment milestones."
+    }
+  ],
+  "images": {
+    "hero_architecture_1": {
+      "url": "https://images.pexels.com/photos/934350/pexels-photo-934350.jpeg",
+      "alt": "Modern sustainable glass building reflecting blue sky"
+    },
+    "hero_architecture_2": {
+      "url": "https://images.unsplash.com/photo-1461695008884-244cb4543d74",
+      "alt": "Low angle modern glass architecture"
+    },
+    "hero_agriculture": {
+      "url": "https://images.pexels.com/photos/29440277/pexels-photo-29440277.jpeg",
+      "alt": "Aerial drone shot of sustainable agriculture greenhouses"
+    },
+    "avatar_professional_1": {
+      "url": "https://images.pexels.com/photos/10816007/pexels-photo-10816007.jpeg",
+      "alt": "Elegant professional man in a grey suit"
+    },
+    "avatar_professional_2": {
+      "url": "https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg",
+      "alt": "Confident business professional in a suit"
+    },
+    "empty_state_abstract": {
+      "url": "https://images.pexels.com/photos/32796489/pexels-photo-32796489.jpeg",
+      "alt": "Minimalist architectural shapes and shadows"
+    },
+    "empty_state_botanical": {
+      "url": "https://images.pexels.com/photos/7185818/pexels-photo-7185818.jpeg",
+      "alt": "Minimalist single green leaf against white background"
+    }
+  },
+  "haptics": {
+    "events": {
+      "role_select": "selection",
+      "tab_change": "light",
+      "primary_cta_press": "medium",
+      "express_interest": "success",
+      "payment_tracked": "success"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the '3 Editorial Mobile LIGHT' personality. Avoid rounded, playful components and thick shadows.",
+    "Do NOT use any blue, purple, or generic fintech navy colors. Rely on the provided botanical palette (Cypress Green, Sage, Warm Ivory, Terracotta warning/accents) to convey trust and ethical Islamic finance.",
+    "Typography MUST cap at 500 weight. Use font size and display serif vs sans text to establish hierarchy. Do not use bold/heavy weights.",
+    "Implement the gradient scrim pattern exactly as specified when overlaying text on images (hero/project cards): top-to-bottom vertical linear gradient ending at ≥70% surfaceInverse opacity.",
+    "Use generous whitespace (xl and 2xl margins/padding). Components should breathe, emulating a high-end magazine rather than a dense banking dashboard.",
+    "Include empty, loading, and error states for all data-fetching screens, utilizing the provided abstract/botanical images and clean text.",
+    "No glassmorphism. Use solid surfaceSecondary backgrounds or hairline borders to segment data.",
+    "Sticky bottom CTAs ('Express Interest', 'Submit') must sit in a fixed container outside the scrollview, allowing content to flow behind them with adequate bottom padding."
+  ]
+}
